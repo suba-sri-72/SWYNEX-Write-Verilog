@@ -1,0 +1,30 @@
+# Assumptions and Design Decisions
+
+1. Reset is active HIGH.
+2. Enable must be HIGH for the output to become HIGH.
+3. Both input_a and input_b must be HIGH to produce output HIGH.
+4. When reset is HIGH, output is LOW.
+5. The design uses combinational logic.
+6. The output is generated using NOT and AND operations.
+7. Valid hardware input values are binary: 0 or 1.
+8. The supplied synthetic practice data is used for validation.
+
+Logic equation:
+y = ~reset & enable & input_a & input_b
+
+Input fields:
+- case_id: Synthetic test-case identifier; preserve as text.
+- reset: Reset input; binary value (0 or 1).
+- enable: Enable input; binary value (0 or 1).
+- input_a: Input A; binary value (0 or 1).
+- input_b: Input B; binary value (0 or 1).
+- expected_output: Expected output; binary value (0 or 1).
+
+Tool decisions:
+- GVim: Verilog source editing.
+- QuestaSim: Verilog compilation and simulation.
+
+Limitations:
+- The Verilog module accepts binary hardware signals only.
+- Missing values and values outside 0/1 cannot be represented as valid binary test inputs.
+- Missing-input and constraint-violation checks must be handled by a separate input-validation process; they are not proven by compiling the Verilog module alone.
